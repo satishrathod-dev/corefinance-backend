@@ -51,7 +51,12 @@ app.get("/", async (req, res) => {
   return res.status(200).json({ message: "Hey there!" });
 });
 
-app.use(cors());
+app.use(
+  cors({
+    origin: "http://localhost:3000",
+    credentials: true,
+  })
+);
 app.use("/api", userRoutes);
 
 app.listen(port, () => {

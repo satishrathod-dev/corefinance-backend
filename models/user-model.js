@@ -33,13 +33,22 @@ const userSchema = new mongoose.Schema({
   },
 });
 
-userSchema.methods.generateAuthToken = function () {
-  const token = jwt.sign(
+// Short-lived access token (15 minutes)
+userSchema.methods.generateAccessToken = function () {
+  return jwt.sign(
     { _id: this._id, role: this.role, email: this.email },
     process.env.JWT_SECRET,
-    { expiresIn: "24hr" }
+    { expiresIn: "15m" }
   );
-  return token;
+};
+
+// Long-lived refresh token (7 days)
+userSchema.methods.generateRefreshToken = function () {
+  return jwt.sign(
+    { _id: this._id },
+    process.env.JWT_REFRESH_SECRET,
+    { expiresIn: "7d" }
+  );
 };
 
 userSchema.methods.comparePassword = async function (plainPassword) {
@@ -48,6 +57,7 @@ userSchema.methods.comparePassword = async function (plainPassword) {
 };
 
 userSchema.statics.hashPassword = async function (password) {
+  if(password )
   console.log("password", password);
   return await bcrypt.hash(password, 10);
 };

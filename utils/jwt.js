@@ -1,6 +1,6 @@
 const jwt = require("jsonwebtoken");
 
-const generateAuthToken = () => {
+const generateAuthToken = (user) => {
   return jwt.sign(
     {
       id: user._id,
@@ -12,4 +12,4 @@ const generateAuthToken = () => {
   );
 };
 
-module.exports = { generateToken };
+module.exports = { generateAuthToken };
